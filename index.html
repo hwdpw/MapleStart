@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>落枫🍁Start Page</title>
+    <link rel="shortcut icon" href="img/x.png" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <h1 class="title" id="title">落枫起始页</h1>
+    <h1 class="clock" id="clock" style="display: none">00:00:00</h1>
+    <div class="search-container">
+      <div class="search-bar">
+        <button class="engine-toggle" id="engineToggle">
+          <svg viewBox="0 0 24 24" fill="#fff"><path d="M10 2a8 8 0 016.32 12.91l5.39 5.38a1 1 0 01-1.42 1.42l-5.38-5.39A8 8 0 1110 2zm0 2a6 6 0 100 12 6 6 0 000-12z" /></svg>
+        </button>
+        <input type="text" class="search-input" id="searchInput" placeholder="开启你的旅程..." autocomplete="off" />
+        <button class="search-button" onclick="performSearch()">🔍</button>
+      </div>
+      <div class="engine-menu" id="engineMenu">
+        <div class="engine-option" data-engine="bing">Bing</div>
+        <div class="engine-option" data-engine="bilibili">Bilibili</div>
+        <div class="engine-option" data-engine="translate">Translate</div>
+        <div class="engine-option" data-engine="google">Google</div>
+        <div class="engine-option" data-engine="stackoverflow">Stack Overflow</div>
+        <div class="engine-option" data-engine="github">GitHub</div>
+        <div class="engine-option" data-engine="youtube">YouTube</div>
+        <div class="engine-option" data-engine="wikipedia">Wikipedia</div>
+        <div class="engine-option" data-engine="wolframalpha">Wolfram Alpha</div>
+        <div class="engine-option" data-engine="music">Music</div>
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="nav-button" onclick="window.open('https://spacex.com')"><img src="img/spacex.svg" height="30px" width="30px" alt="SpaceX" /></button>
+      <button class="nav-button" onclick="window.open('https://github.com')"><img src="img/github.svg" height="25px" width="25px" alt="GitHub" /></button>
+      <button class="nav-button" onclick="window.open('https://chat.deepseek.com')"><img src="img/deepseek.svg" height="30px" width="30px" alt="DeepSeek" /></button>
+      <button class="nav-button" onclick="window.open('https://dash.cloudflare.com')"><img src="img/cloudflare.svg" height="30px" width="30px" alt="Cloudflare" /></button>
+      <button class="nav-button" onclick="window.open('https://dh.hwd.pw')"><img src="img/x.png" height="30px" width="30px" alt="Blog" /></button>
+      <button class="nav-button" onclick="window.open('https://grok.com')"><img src="img/grok.svg" height="30px" width="30px" alt="Grok" /></button>
+      <button class="nav-button" onclick="window.open('https://weread.qq.com')"><img src="img/weread.svg" height="20px" width="20px" alt="WeRead" /></button>
+      <button class="nav-button" onclick="window.open('https://www.nasa.gov')"><img src="img/nasa.svg" height="30px" width="30px" alt="nasa" /></button>
+    </div>
+    <div class="background-overlay" id="backgroundOverlay"></div>
+    <div class="quote" id="quote">加载中...</div>
+    <div class="footer">
+      <a href="https://github.com/hwdpw/MapleStart">© 落枫贰〇贰伍 </a>
+      <a href="https://hwd.pw">🍁</a>
+    </div>
+    <script src="js/script.js"></script>
+  </body>
+</html>
