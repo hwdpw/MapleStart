@@ -8,7 +8,7 @@ const engineMenu = document.getElementById("engineMenu");
 const body = document.body;
 
 // 当前搜索引擎，默认设置
-let currentEngine = "google";
+let currentEngine = "bing";
 
 // 搜索引擎列表，用于快捷键切换，顺序与 engineIcons 和 performSearch 保持一致
 const engines = ["bing", "bilibili", "translate", "google", "stackoverflow", "github", "youtube", "wikipedia", "wolframalpha", "music"];
@@ -67,7 +67,7 @@ function performSearch() {
   };
   console.log("Opening search URL:", engines[currentEngine]); // 调试：确认搜索URL
   window.open(engines[currentEngine], "_blank");
-  searchInput.value = ""; // 清空输入框
+  // searchInput.value = ""; // 清空输入框
   searchInput.blur(); // 搜索后退出聚焦
 }
 /**
@@ -109,7 +109,7 @@ searchInput.addEventListener("keydown", (e) => {
     }
   }
 });
-
+ 
 // 点击切换按钮显示/隐藏搜索引擎菜单
 engineToggle.addEventListener("click", () => {
   engineMenu.style.display = engineMenu.style.display === "block" ? "none" : "block";
