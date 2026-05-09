@@ -32,14 +32,18 @@ body {
   font-weight: 300;
   color: #fff;
   margin-bottom: 40px;
-  text-shadow: 0 0 12px rgba(255, 255, 255, 0.6), 0 0 4px rgba(173, 216, 230, 0.5);
+  text-shadow:
+    0 0 12px rgba(255, 255, 255, 0.6),
+    0 0 4px rgba(173, 216, 230, 0.5);
   opacity: 0;
   animation: fadeIn 0.6s ease-out 0.6s forwards;
   transition: all 0.3s ease;
 }
 
 .clock:hover {
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.9), 0 0 8px rgba(173, 216, 230, 0.7);
+  text-shadow:
+    0 0 20px rgba(255, 255, 255, 0.9),
+    0 0 8px rgba(173, 216, 230, 0.7);
   font-size: 72px;
 }
 
@@ -222,7 +226,9 @@ body {
   color: #f0f8ff;
   font-size: 14px;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
 .engine-option:hover {
@@ -278,6 +284,11 @@ body {
   color: #fffacd;
 }
 
+.nav-button svg {
+  max-width: 30px;
+  max-height: 30px;
+}
+
 /* 一言引用样式 */
 .quote {
   position: fixed;
@@ -293,7 +304,9 @@ body {
 }
 
 .quote:hover {
-  text-shadow: 0 0 20px rgba(255, 255, 255, 0.9), 0 0 8px rgba(173, 216, 230, 0.7);
+  text-shadow:
+    0 0 20px rgba(255, 255, 255, 0.9),
+    0 0 8px rgba(173, 216, 230, 0.7);
   color: #fff;
 }
 
@@ -637,12 +650,16 @@ body {
   .title {
     font-size: 100px; /* 适度放大 */
     margin-bottom: 60px;
-    text-shadow: 0 0 16px rgba(255, 255, 255, 0.6), 0 0 6px rgba(173, 216, 230, 0.5);
+    text-shadow:
+      0 0 16px rgba(255, 255, 255, 0.6),
+      0 0 6px rgba(173, 216, 230, 0.5);
   }
 
   .clock:hover {
     font-size: 104px;
-    text-shadow: 0 0 24px rgba(255, 255, 255, 0.9), 0 0 10px rgba(173, 216, 230, 0.7);
+    text-shadow:
+      0 0 24px rgba(255, 255, 255, 0.9),
+      0 0 10px rgba(173, 216, 230, 0.7);
   }
 
   .search-container {
