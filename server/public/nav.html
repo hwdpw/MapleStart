@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>落枫导航</title>
+  <link rel="shortcut icon" href="/img/x.png" />
+  <script>
+    (function () {
+      var h = new Date().getHours();
+      document.documentElement.dataset.theme = h >= 6 && h < 18 ? 'day' : 'night';
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/nav.css" />
+</head>
+<body>
+  <div class="bg-day"></div>
+  <div class="bg-night"></div>
+  <div class="loading" id="loading"><span class="loader"></span></div>
+
+  <main class="page">
+    <header class="top">
+      <a class="brand" href="/">🍁 <span>落枫导航</span></a>
+      <div class="top-right">
+        <span class="clock" id="clock"></span>
+        <a class="top-link" href="https://github.com/hwdpw/MapleStart" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <div class="search-wrap">
+      <input id="search" placeholder="搜索站点…" autocomplete="off" spellcheck="false" />
+      <button id="go" class="go" type="button" title="前往">↗</button>
+    </div>
+
+    <nav class="chips" id="chips"></nav>
+    <div class="content" id="content"></div>
+    <div class="empty" id="empty" hidden>暂无匹配的站点</div>
+    <footer class="foot">
+      <a href="https://github.com/hwdpw/MapleStart" target="_blank" rel="noopener">© 落枫贰〇贰伍</a>
+      <span>·</span>
+      <a href="/">起始页</a>
+    </footer>
+  </main>
+
+  <script src="/js/nav.js" defer></script>
+</body>
+</html>

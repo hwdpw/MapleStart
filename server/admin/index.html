@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>后台管理 · 落枫</title>
+    <link rel="shortcut icon" href="/img/x.png" />
+    <link rel="stylesheet" href="/admin/style.css" />
+    <script>
+      (function () {
+        var h = new Date().getHours();
+        document.documentElement.dataset.theme = h >= 6 && h < 18 ? "day" : "night";
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="admin-loading" id="adminLoading">
+      <span class="loader"></span>
+      <p data-i18n="loading">正在加载后台…</p>
+    </div>
+    <div class="bg-day"></div>
+    <div class="bg-night"></div>
+    <div class="app">
+      <aside class="sidebar">
+        <a class="brand" href="/">
+          <span class="brand-mark">🍁</span>
+          <span class="brand-text"><b>落枫</b><small>Admin</small></span>
+        </a>
+        <nav class="nav">
+          <button data-section="links" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l1.41-1.41a5 5 0 0 0-7.07-7.07L10 5.93"/><path d="M14 11a5 5 0 0 0-7.07 0L5.52 12.4a5 5 0 0 0 7.07 7.07L14 18.07"/></svg><span data-i18n="navLinks">快捷导航</span></button>
+          <button data-section="engines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span data-i18n="engines">搜索引擎</span></button>
+          <button data-section="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2z"/></svg><span data-i18n="navPage">导航页</span></button>
+          <button data-section="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span data-i18n="settings">站点设置</span></button>
+          <button data-section="account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6l8-3z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="security">账号安全</span></button>
+          <button data-section="data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span data-i18n="data">导入导出</span></button>
+        </nav>
+        <div class="sidebar-foot">
+          <a href="/"><span class="ico">↩</span><span class="label" data-i18n="backHome">返回首页</span></a>
+          <button id="logout"><span class="ico">⏻</span><span class="label" data-i18n="logout">退出</span></button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="topbar">
+          <h1 id="pageTitle">快捷导航</h1>
+          <div class="top-actions">
+            <div class="lang-toggle">
+              <button data-lang="zh" class="active">中</button><button data-lang="en">EN</button>
+            </div>
+            <button class="btn" id="saveOrder" data-i18n="saveOrder">保存排序</button>
+            <a class="btn" href="/api/admin/export" data-i18n="export">导出配置</a>
+          </div>
+        </div>
+
+        <div class="load-error hidden" id="loadError"></div>
+
+        <section class="section active" id="sec-links">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 data-i18n="addLink">添加导航链接</h2>
+              </div>
+            </div>
+                        <form id="linkForm" class="form-grid">
+              <div class="field">
+                <label data-i18n="name">名称</label>
+                <input name="name" required />
+              </div>
+              <div class="field">
+                <label>URL</label>
+                <div class="url-row">
+                  <input name="url" placeholder="https://" required />
+                  <span id="previewLink" class="thumb form-thumb"></span>
+                </div>
+              </div>
+              <div class="field full">
+                <label data-i18n="svgOptional">SVG 图标（可选，优先使用）</label>
+                <textarea name="iconSvg" placeholder="&lt;svg ...&gt;...&lt;/svg&gt;"></textarea>
+              </div>
+              <div class="field">
+                <label class="switch"
+                  ><input type="checkbox" name="isEnabled" checked />
+                  <span data-i18n="enabled">已启用</span></label
+                >
+              </div>
+              <input type="hidden" name="iconUrl" />
+              <div class="form-actions" style="grid-column: 1/-1">
+                <button class="btn primary" type="submit" data-i18n="add">
+                  添加
+                </button>
+              </div>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2 data-i18n="linkList">导航列表</h2></div>
+            <div class="list" id="linksList"></div>
+          </div>
+        </section>
+
+        <section class="section" id="sec-engines">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 data-i18n="addEngine">添加搜索引擎</h2>
+              </div>
+            </div>
+                        <form id="engineForm" class="form-grid">
+              <div class="field">
+                <label data-i18n="slug">标识</label>
+                <input name="slug" placeholder="bing" required />
+              </div>
+              <div class="field">
+                <label data-i18n="name">名称</label>
+                <input name="name" required />
+              </div>
+              <div class="field full">
+                <label data-i18n="searchUrl">搜索 URL 模板</label>
+                <div class="url-row">
+                  <input
+                    name="urlTemplate"
+                    placeholder="https://example.com/search?q={query}"
+                    required
+                  />
+                  <span id="previewEngine" class="thumb form-thumb"></span>
+                </div>
+              </div>
+              <div class="field full">
+                <label data-i18n="svgOptional">SVG 图标（可选，优先使用）</label>
+                <textarea name="iconSvg" placeholder="&lt;svg ...&gt;...&lt;/svg&gt;"></textarea>
+              </div>
+              <div class="field">
+                <label class="switch"
+                  ><input type="checkbox" name="isEnabled" checked />
+                  <span data-i18n="enabled">已启用</span></label
+                >
+              </div>
+              <input type="hidden" name="iconUrl" />
+              <div class="form-actions" style="grid-column: 1/-1">
+                <button class="btn primary" type="submit" data-i18n="add">
+                  添加
+                </button>
+              </div>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 data-i18n="engineList">搜索引擎列表</h2>
+              </div>
+            </div>
+            <div class="list" id="enginesList"></div>
+          </div>
+        </section>
+
+        <section class="section" id="sec-nav">
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="navCategories">分类</h2>
+              <a class="btn small" href="/nav" target="_blank" rel="noopener" data-i18n="openNav">打开导航页</a>
+            </div>
+            <form id="categoryForm" class="inline-form">
+              <input name="name" required />
+              <button class="btn primary" type="submit" data-i18n="add">添加</button>
+            </form>
+            <div class="list" id="categoryList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2 data-i18n="addNavSite">添加站点</h2></div>
+            <form id="navSiteForm" class="form-grid">
+              <div class="field">
+                <label data-i18n="name">名称</label>
+                <input name="name" required />
+              </div>
+              <div class="field">
+                <label>URL</label>
+                <div class="url-row">
+                  <input name="url" placeholder="https://" required />
+                  <span id="previewNavSite" class="thumb form-thumb"></span>
+                </div>
+              </div>
+              <div class="field">
+                <label data-i18n="navCategory">分类</label>
+                <select name="categoryId" id="navSiteCategory"></select>
+              </div>
+              <div class="field full">
+                <label data-i18n="navDescription">描述</label>
+                <input name="description" maxlength="240" />
+              </div>
+              <div class="field full">
+                <label data-i18n="svgOptional">SVG 图标</label>
+                <textarea name="iconSvg" placeholder="&lt;svg ...&gt;...&lt;/svg&gt;"></textarea>
+              </div>
+              <div class="field">
+                <label class="switch"><input type="checkbox" name="isEnabled" checked /> <span data-i18n="enabled">已启用</span></label>
+              </div>
+              <input type="hidden" name="iconUrl" />
+              <div class="form-actions" style="grid-column: 1/-1">
+                <button class="btn primary" type="submit" data-i18n="add">添加</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 data-i18n="navSiteList">站点列表</h2>
+              <div class="nav-tools">
+                <input id="navSiteSearch" placeholder="搜索站点…" />
+                <select id="navSiteFilter" class="mini-select"></select>
+              </div>
+            </div>
+            <div class="list" id="navSiteList"></div>
+          </div>
+        </section>
+
+        <section class="section" id="sec-settings">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 data-i18n="siteSettings">站点设置</h2>
+              </div>
+            </div>
+            <form id="settingsForm" class="form-grid">
+              <div class="field">
+                <label data-i18n="title">标题</label><input name="title" />
+              </div>
+              <div class="field">
+                <label data-i18n="subtitle">搜索提示</label
+                ><input name="subtitle" />
+              </div>
+              <div class="field">
+                <label data-i18n="language">默认语言</label
+                ><select name="language">
+                  <option value="zh">中文</option>
+                  <option value="en">English</option>
+                </select>
+              </div>
+              <div class="field">
+                <label data-i18n="loginPath">登录地址</label
+                ><input name="loginPath" placeholder="/login" />
+              </div>
+              <div class="field">
+                <label data-i18n="verifyPassword">当前管理员密码</label
+                ><input name="confirmPassword" type="password" />
+              </div>
+              <div class="field">
+                <label data-i18n="publicUrl">公开地址</label>
+                <input name="publicUrl" placeholder="https://start.example.com" />
+              </div>
+              <div class="field">
+                <label data-i18n="footer">页脚文字</label
+                ><input name="footer" />
+              </div>
+              <div class="field">
+                <label data-i18n="footerUrl">页脚链接</label
+                ><input name="footerUrl" />
+              </div>
+              <div class="field bg-field">
+                <label data-i18n="bgDay">日间背景</label>
+                <div class="bg-row">
+                  <div class="bg-preview" id="bgDayPreview"></div>
+                  <div class="bg-controls">
+                    <input
+                      name="bgDay"
+                      placeholder="/img/bg-day.jpg 或 https://..."
+                    />
+                    <div class="bg-actions">
+                      <label class="btn small"
+                        ><span data-i18n="uploadImage">上传图片</span
+                        ><input
+                          type="file"
+                          id="bgDayFile"
+                          accept="image/png,image/jpeg,image/webp,image/gif"
+                          class="hidden"
+                      /></label>
+                      <button
+                        type="button"
+                        class="btn small"
+                        id="bgDayReset"
+                        data-i18n="resetDefault"
+                      >
+                        恢复默认
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="field bg-field">
+                <label data-i18n="bgNight">夜间背景</label>
+                <div class="bg-row">
+                  <div class="bg-preview" id="bgNightPreview"></div>
+                  <div class="bg-controls">
+                    <input
+                      name="bgNight"
+                      placeholder="/img/bg-night.jpg 或 https://..."
+                    />
+                    <div class="bg-actions">
+                      <label class="btn small"
+                        ><span data-i18n="uploadImage">上传图片</span
+                        ><input
+                          type="file"
+                          id="bgNightFile"
+                          accept="image/png,image/jpeg,image/webp,image/gif"
+                          class="hidden"
+                      /></label>
+                      <button
+                        type="button"
+                        class="btn small"
+                        id="bgNightReset"
+                        data-i18n="resetDefault"
+                      >
+                        恢复默认
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="field">
+                <label class="switch"
+                  ><input type="checkbox" name="showClock" />
+                  <span data-i18n="showClock">显示时钟</span></label
+                >
+              </div>
+              <div class="field">
+                <label class="switch"
+                  ><input type="checkbox" name="showQuote" />
+                  <span data-i18n="showQuote">显示一言</span></label
+                >
+              </div>
+              <div class="form-actions" style="grid-column: 1/-1">
+                <button class="btn primary" type="submit" data-i18n="save">
+                  保存设置
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="section" id="sec-account">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 data-i18n="changeAccount">修改管理员账号</h2>
+              </div>
+            </div>
+            <form id="accountForm" class="form-grid">
+              <div class="field">
+                <label data-i18n="username">用户名</label
+                ><input name="username" />
+              </div>
+              <div class="field">
+                <label data-i18n="currentPassword">当前密码</label
+                ><input name="currentPassword" type="password" required />
+              </div>
+              <div class="field">
+                <label data-i18n="newPassword">新密码（留空则不修改）</label
+                ><input name="newPassword" type="password" minlength="8" />
+              </div>
+              <div class="form-actions" style="grid-column: 1/-1">
+                <button class="btn primary" type="submit" data-i18n="save">
+                  保存
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="section" id="sec-data">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 data-i18n="exportImport">导出与导入</h2>
+              </div>
+            </div>
+            <div class="top-actions">
+              <a class="btn primary" href="/api/admin/export" data-i18n="export"
+                >导出配置 JSON</a
+              >
+              <label class="btn"
+                ><span data-i18n="import">导入配置 JSON</span
+                ><input
+                  type="file"
+                  id="importFile"
+                  accept="application/json"
+                  class="hidden"
+              /></label>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div class="toast" id="toast"></div>
+
+    <div class="confirm-layer hidden" id="confirmLayer" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="confirm-card">
+        <h3 id="confirmTitle" data-i18n="confirmTitle">确认删除</h3>
+        <p id="confirmText"></p>
+        <div class="confirm-actions">
+          <button class="btn" id="confirmCancel" type="button" data-i18n="cancel">取消</button>
+          <button class="btn danger" id="confirmOk" type="button" data-i18n="delete">删除</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/admin/app.js"></script>
+  </body>
+</html>

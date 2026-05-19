@@ -1,0 +1,18 @@
+# 可选的自带 HTTPS 入口。
+# 启用方式：
+#   1. .env 里设置 APP_DOMAIN=start.example.com
+#   2. 域名 A/AAAA 指向服务器，放行 80/443
+#   3. docker compose --profile tls up -d
+#
+# Caddy 会自动申请和续期 Let's Encrypt 证书，并把请求转给项目自带的 Nginx。
+{
+	admin off
+}
+
+{$APP_DOMAIN} {
+	encode zstd gzip
+	header {
+		-Server
+	}
+	reverse_proxy web:80
+}

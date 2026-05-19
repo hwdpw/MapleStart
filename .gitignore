@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+dist/
+
+# local environment
+.env
+*.log
+
+# editor / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# local uploads fallback (docker uses ./data/uploads)
+server/uploads/
+
+# runtime data (database + uploads)
+data/*
+!data/.gitkeep
