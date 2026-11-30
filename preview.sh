@@ -8,7 +8,9 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 PORT="${PORT:-8080}"
 
-if docker compose version >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+if docker compose version >/dev/null 2>&1 &&
+   docker info >/dev/null 2>&1 &&
+   docker image inspect nginx:alpine >/dev/null 2>&1; then
   if err="$(docker compose up -d 2>&1)"; then
     echo "OK: nginx 预览已启动 -> http://localhost:$PORT"
     echo "关闭：docker compose down"
