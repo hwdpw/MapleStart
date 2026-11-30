@@ -11,7 +11,18 @@ const body = document.body;
 let currentEngine = "bing";
 
 // 搜索引擎列表，用于快捷键切换，顺序与 engineIcons 和 performSearch 保持一致
-const engines = ["bing", "bilibili", "translate", "google", "stackoverflow", "github", "youtube", "wikipedia", "wolframalpha", "music"];
+const engines = [
+  "bing",
+  "bilibili",
+  "translate",
+  "google",
+  "stackoverflow",
+  "github",
+  "youtube",
+  "wikipedia",
+  "wolframalpha",
+  "music",
+];
 
 // 搜索引擎图标映射，SVG 图标用于动态切换显示
 const engineIcons = {
@@ -33,8 +44,12 @@ const engineIcons = {
 function updateBackground() {
   const hour = new Date().getHours();
   const isMorning = hour >= 6 && hour < 18;
-  body.style.background = isMorning ? 'url("img/bglyxz.png") no-repeat center/cover fixed' : 'url("img/bghsseyewj.jpg") no-repeat center/cover fixed';
-  backgroundOverlay.style.background = isMorning ? 'url("img/bghsseyewj.jpg") no-repeat center/cover' : 'url("img/bglyxz.png") no-repeat center/cover';
+  body.style.background = isMorning
+    ? 'url("img/bglyxz.png") no-repeat center/cover fixed'
+    : 'url("img/bghsseyewj.jpg") no-repeat center/cover fixed';
+  backgroundOverlay.style.background = isMorning
+    ? 'url("img/bghsseyewj.jpg") no-repeat center/cover'
+    : 'url("img/bglyxz.png") no-repeat center/cover';
 }
 
 /**
@@ -113,7 +128,8 @@ searchInput.addEventListener("keydown", (e) => {
 
 // 点击切换按钮显示/隐藏搜索引擎菜单
 engineToggle.addEventListener("click", () => {
-  engineMenu.style.display = engineMenu.style.display === "block" ? "none" : "block";
+  engineMenu.style.display =
+    engineMenu.style.display === "block" ? "none" : "block";
 });
 
 // 点击菜单选项切换搜索引擎
@@ -188,7 +204,8 @@ setTimeout(() => {
 fetch("https://v1.hitokoto.cn")
   .then((res) => res.json())
   .then((data) => {
-    document.getElementById("quote").textContent = `${data.hitokoto} —— ${data.from}`;
+    document.getElementById("quote").textContent =
+      `${data.hitokoto} —— ${data.from}`;
   });
 
 // 初始化背景和图标
